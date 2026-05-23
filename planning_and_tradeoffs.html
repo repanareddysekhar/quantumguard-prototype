@@ -52,5 +52,47 @@
       <span class="tag">Outcome</span>
       Runtime selected fallback classical model in this environment: HistGradientBoosting. AUC remained strong (0.93), preserving demo narrative reliability.
     </div>
+
+    <div class="entry">
+      <div class="time">2026-05-23 12:02 IST</div>
+      <span class="tag">Decision</span>
+      Add FastAPI backend so demo can accept live transaction payloads and return fraud decisions instantly.
+    </div>
+
+    <div class="entry">
+      <div class="time">2026-05-23 12:03 IST</div>
+      <span class="tag">Decision</span>
+      Persist decision logs in SQLite with complete audit details: payload, scores, route, decision, and reason list.
+    </div>
+
+    <div class="entry">
+      <div class="time">2026-05-23 12:05 IST</div>
+      <span class="tag">Tradeoff</span>
+      Used SQLite for zero-setup reliability in a hackathon demo instead of external DB; this favors portability over horizontal scalability.
+    </div>
+
+    <div class="entry">
+      <div class="time">2026-05-23 12:18 IST</div>
+      <span class="tag">Decision</span>
+      Replaced technical model-feature form with simple business-friendly fields and added explicit crypto handling.
+    </div>
+
+    <div class="entry">
+      <div class="time">2026-05-23 12:19 IST</div>
+      <span class="tag">Tradeoff</span>
+      Added deterministic feature-mapping heuristics in backend so UI stays simple while existing trained model remains reusable.
+    </div>
+
+    <div class="entry">
+      <div class="time">2026-05-23 12:20 IST</div>
+      <span class="tag">Decision</span>
+      Added dedicated judge page explaining the end-to-end hybrid flow for presentation clarity.
+    </div>
+
+    <div class="entry">
+      <div class="time">2026-05-23 12:30 IST</div>
+      <span class="tag">Decision</span>
+      Added demo-oriented fused risk scoring for simplified input mode to avoid all-approve behavior and enable clear APPROVE/STEP-UP/BLOCK outcomes.
+    </div>
   </body>
 </html>

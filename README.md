@@ -7,6 +7,8 @@ Hybrid fraud detection prototype for hackathon demo:
 - uncertain-zone routing
 - quantum-inspired fallback classifier + precomputed assets
 - Streamlit dashboard for live demo flow
+- FastAPI live scoring backend + persistent decision logs
+- lightweight browser UI for real-time transaction submission
 
 ## Quick Start
 
@@ -30,6 +32,28 @@ python scripts/train_pipeline.py
 streamlit run app.py
 ```
 
+4. Run backend + live demo UI:
+
+```bash
+uvicorn backend.main:app --host 0.0.0.0 --port 8008 --reload
+```
+
+Open `http://localhost:8008`
+
 ## Demo-safe mode
 
 The app loads precomputed models and images from `artifacts/` so demo-time training is not required.
+
+## Logging
+
+Scoring decisions are written to:
+
+`data/quantumguard_logs.db` (SQLite)
+
+Each log includes:
+- transaction payload
+- classical score
+- quantum-assisted score (if uncertain-zone routed)
+- final decision
+- route path
+- reasons explaining the decision

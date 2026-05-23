@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>QuantumGuard Risk Console</title>
+    <style>
+      body { margin: 0; font-family: Inter, Arial, sans-serif; background: #f4f7fb; color: #1e2b3b; }
+      .wrap { max-width: 1080px; margin: 0 auto; padding: 18px; }
+      .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+      .brand { font-size: 22px; font-weight: 700; }
+      .nav a { text-decoration: none; color: #2157c8; margin-left: 14px; font-weight: 600; }
+      .card { background: #fff; border: 1px solid #d9e2ef; border-radius: 8px; padding: 14px; margin-bottom: 12px; }
+      .grid { display: grid; grid-template-columns: repeat(3, minmax(160px, 1fr)); gap: 10px; }
+      label { font-size: 12px; color: #4c607d; display: block; margin-bottom: 4px; }
+      input, select { width: 100%; padding: 8px; border-radius: 6px; border: 1px solid #c9d6e8; background: #fcfdff; }
+      button { border: 0; border-radius: 6px; background: #1f6feb; color: #fff; padding: 10px 14px; font-weight: 600; cursor: pointer; }
+      .metrics { display: grid; grid-template-columns: repeat(4, minmax(120px, 1fr)); gap: 10px; }
+      .metric { background: #fbfdff; border: 1px solid #dce6f3; border-radius: 6px; padding: 10px; }
+      .metric .k { font-size: 12px; color: #5c6f8c; }
+      .metric .v { font-size: 20px; font-weight: 700; margin-top: 4px; }
+      pre { background: #0f1723; color: #dfedff; border-radius: 6px; padding: 10px; overflow: auto; }
+      table { width: 100%; border-collapse: collapse; font-size: 13px; }
+      th, td { text-align: left; padding: 8px; border-bottom: 1px solid #e2ebf7; vertical-align: top; }
+      .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; background: #e9f1ff; font-size: 12px; }
+      .status { font-size: 28px; font-weight: 800; padding: 10px 12px; border-radius: 8px; display: inline-block; }
+      .st-approve { background:#eaf8ef; color:#1f7a3f; border:1px solid #bde8ca; }
+      .st-block { background:#fff0f0; color:#b32424; border:1px solid #f2bbbb; }
+      .st-step { background:#fff8eb; color:#8b5d12; border:1px solid #f0d8a5; }
+      @media (max-width: 900px) { .grid, .metrics { grid-template-columns: 1fr 1fr; } }
+      @media (max-width: 620px) { .grid, .metrics { grid-template-columns: 1fr; } .top { display: block; } .nav { margin-top: 8px; } }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="top">
+        <div>
+          <div class="brand">QuantumGuard Risk Console</div>
+          <div style="font-size:13px;color:#5b6e8a;">Live fraud scoring with quantum-assisted uncertain-zone routing</div>
+        </div>
+        <div class="nav">
+          <a href="/">Live Console</a>
+          <a href="/flow">How Flow Works</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <strong>Submit Transaction</strong>
+          <span class="pill" id="health">checking backend...</span>
+        </div>
+        <div class="grid">
+          <div><label>Amount (INR)</label><input id="amount" type="number" value="125000" min="1" /></div>
+          <div><label>Merchant Type</label>
+            <select id="merchant_type">
+              <option>grocery</option><option>fuel</option><option>electronics</option><option>travel</option><option>gaming</option><option>crypto_exchange</option><option>p2p_transfer</option>
+            </select>
+          </div>
+          <div><label>Payment Mode</label>
+            <select id="payment_mode">
+              <option>card</option><option>upi</option><option>wallet</option><option>bank_transfer</option><option selected>crypto</option>
+            </select>
+          </div>
+          <div><label>International Transaction</label>
+            <select id="is_international"><option value="false">No</option><option value="true">Yes</option></select>
+          </div>
+          <div><label>Device Changed</label>
+            <select id="device_changed"><option value="false">No</option><option value="true" selected>Yes</option></select>
+          </div>
+          <div><label>Transaction Time Band</label>
+            <select id="txn_time_band"><option>morning</option><option>afternoon</option><option selected>night</option></select>
+          </div>
+        </div>
+        <div style="display:flex;gap:10px;align-items:center;margin-top:10px;">
+          <input id="external_id" placeholder="External transaction id (optional)" />
+          <button onclick="submitTxn()">Score Transaction</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <strong>Latest Decision</strong>
+        <div style="margin:8px 0 10px 0;">
+          <span id="statusBadge" class="status st-step">No Decision Yet</span>
+        </div>
+        <pre id="latest">No transaction scored yet.</pre>
+      </div>
+
+      <div class="card">
+        <strong>Decision Snapshot</strong>
+        <div class="metrics" id="metrics">
+          <div class="metric"><div class="k">BLOCK</div><div class="v" id="m_block">0</div></div>
+          <div class="metric"><div class="k">APPROVE</div><div class="v" id="m_approve">0</div></div>
+          <div class="metric"><div class="k">STEP-UP AUTH</div><div class="v" id="m_stepup">0</div></div>
+          <div class="metric"><div class="k">Total Logs</div><div class="v" id="m_total">0</div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <strong>Recent Decision Logs</strong>
+          <button onclick="loadLogs()">Refresh Logs</button>
+        </div>
+        <table>
+          <thead><tr><th>ID</th><th>Time</th><th>Decision</th><th>Scores</th><th>Route</th><th>Why</th></tr></thead>
+          <tbody id="logsBody"></tbody>
+        </table>
+      </div>
+    </div>
+    <script>
+      async function checkHealth() {
+        try {
+          const r = await fetch("/health");
+          const d = await r.json();
+          document.getElementById("health").textContent = d.status === "ok" ? `backend healthy (${d.version || "unknown"})` : "backend issue";
+        }
+        catch (e) { document.getElementById("health").textContent = "backend not reachable"; }
+      }
+      function boolVal(id) { return document.getElementById(id).value === "true"; }
+      async function submitTxn() {
+        const payload = {
+          amount: Number(document.getElementById("amount").value),
+          merchant_type: document.getElementById("merchant_type").value,
+          payment_mode: document.getElementById("payment_mode").value,
+          is_international: boolVal("is_international"),
+          device_changed: boolVal("device_changed"),
+          txn_time_band: document.getElementById("txn_time_band").value
+        };
+        const ext = document.getElementById("external_id").value.trim();
+        if (ext) payload.external_id = ext;
+        const res = await fetch("/score-simple", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+        const data = await res.json();
+        document.getElementById("latest").textContent = JSON.stringify(data, null, 2);
+        const badge = document.getElementById("statusBadge");
+        badge.className = "status";
+        if (data.decision === "APPROVE") {
+          badge.classList.add("st-approve");
+          badge.textContent = "APPROVE";
+        } else if (data.decision === "BLOCK") {
+          badge.classList.add("st-block");
+          badge.textContent = "BLOCK";
+        } else {
+          badge.classList.add("st-step");
+          badge.textContent = "STEP-UP AUTH";
+        }
+        await loadLogs();
+      }
+      async function loadLogs() {
+        const res = await fetch("/logs?limit=30");
+        const data = await res.json();
+        const body = document.getElementById("logsBody");
+        body.innerHTML = "";
+        data.items.forEach((x) => {
+          const tr = document.createElement("tr");
+          const q = x.quantum_score == null ? "-" : Number(x.quantum_score).toFixed(4);
+          tr.innerHTML = `<td>${x.id}</td><td>${x.created_at}</td><td>${x.decision}</td><td>C:${Number(x.classical_score).toFixed(4)} / Q:${q}</td><td>${x.route}</td><td>${x.reasons.join(", ")}</td>`;
+          body.appendChild(tr);
+        });
+        const counts = { BLOCK:0, APPROVE:0, "STEP-UP AUTH":0 };
+        data.items.forEach((x) => { counts[x.decision] = (counts[x.decision] || 0) + 1; });
+        document.getElementById("m_block").textContent = counts["BLOCK"] || 0;
+        document.getElementById("m_approve").textContent = counts["APPROVE"] || 0;
+        document.getElementById("m_stepup").textContent = counts["STEP-UP AUTH"] || 0;
+        document.getElementById("m_total").textContent = data.count;
+      }
+      checkHealth(); loadLogs(); setInterval(loadLogs, 8000);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>QuantumGuard - Flow for Judges</title>
+    <style>
+      body { margin: 0; font-family: Inter, Arial, sans-serif; background: #f4f7fb; color: #1f2b3c; }
+      .wrap { max-width: 1080px; margin: 0 auto; padding: 18px; }
+      .top { display:flex;justify-content:space-between;align-items:center; margin-bottom: 12px; }
+      .nav a { text-decoration:none;color:#2157c8;margin-left:14px;font-weight:600; }
+      .band { background:#fff; border:1px solid #d9e2ef; border-radius:8px; padding:14px; margin-bottom:12px; }
+      .flow { display:grid; grid-template-columns: repeat(6, minmax(120px,1fr)); gap:8px; align-items:stretch; }
+      .node { border:1px solid #dbe5f4; border-radius:6px; padding:10px; background:#fbfdff; min-height: 94px; }
+      .title { font-size:12px; color:#5a6e8b; margin-bottom:6px; }
+      .big { font-size:16px; font-weight:700; }
+      ul { margin: 8px 0 0 18px; }
+      @media (max-width: 900px) { .flow { grid-template-columns: 1fr 1fr; } }
+      @media (max-width: 620px) { .flow { grid-template-columns: 1fr; } .top { display:block; } }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div id="fileWarn" class="band" style="display:none;border-color:#f0d8a5;background:#fff8eb;">
+        You opened this page via <code>file://</code>. For live scoring behavior, use
+        <a href="http://localhost:8011/flow">http://localhost:8011/flow</a>.
+      </div>
+      <div class="top">
+        <div>
+          <div style="font-size:22px;font-weight:700;">QuantumGuard - How The Flow Works</div>
+          <div style="font-size:13px;color:#5d6f8b;">Judge briefing page for hybrid fraud decision pipeline</div>
+        </div>
+        <div class="nav"><a href="/">Live Console</a><a href="/flow">How Flow Works</a></div>
+      </div>
+
+      <div class="band">
+        <div class="flow">
+          <div class="node"><div class="title">Step 1</div><div class="big">Transaction Input</div><div>Simple business fields (amount, mode, merchant, device, geo, time).</div></div>
+          <div class="node"><div class="title">Step 2</div><div class="big">Feature Mapping</div><div>Backend maps business input into model features behind the scenes.</div></div>
+          <div class="node"><div class="title">Step 3</div><div class="big">Classical Scoring</div><div>Primary gradient boosting model computes fraud probability.</div></div>
+          <div class="node"><div class="title">Step 4</div><div class="big">Uncertain Zone</div><div>Scores 0.35–0.65 are routed for quantum-assisted decisioning.</div></div>
+          <div class="node"><div class="title">Step 5</div><div class="big">Final Decision</div><div>APPROVE, BLOCK, or STEP-UP AUTH based on hybrid policy.</div></div>
+          <div class="node"><div class="title">Step 6</div><div class="big">Audit Log</div><div>Every decision is persisted with scores, route, and reasons.</div></div>
+        </div>
+      </div>
+
+      <div class="band">
+        <strong>Why this architecture is judge-friendly</strong>
+        <ul>
+          <li>Simple UI matches real analyst workflows, not model internals.</li>
+          <li>Honest quantum positioning: targeted support in ambiguous regions.</li>
+          <li>Full traceability: each decision has a clear “why”.</li>
+          <li>Demo stability: precomputed artifacts avoid runtime training failures.</li>
+        </ul>
+      </div>
+    </div>
+    <script>
+      if (window.location.protocol === "file:") {
+        document.getElementById("fileWarn").style.display = "block";
+      }
+    </script>
+  </body>
+</html>
