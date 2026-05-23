@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>QuantumGuard Planning + Tradeoffs</title>
+    <style>
+      body { font-family: Arial, sans-serif; margin: 24px; line-height: 1.45; color: #18212f; }
+      h1, h2 { margin-bottom: 8px; }
+      .meta { color: #4f5f78; margin-bottom: 20px; }
+      .entry { border: 1px solid #d6dfeb; border-radius: 8px; padding: 12px 14px; margin-bottom: 12px; }
+      .tag { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eef3fb; margin-right: 6px; }
+      .time { color: #4f5f78; font-size: 13px; margin-bottom: 6px; }
+    </style>
+  </head>
+  <body>
+    <h1>QuantumGuard Prototype — Running Plan & Tradeoffs</h1>
+    <p class="meta">Location: /Users/rreddy/Documents/repana/quantumguard-prototype</p>
+
+    <div class="entry">
+      <div class="time">2026-05-23 11:45 IST</div>
+      <span class="tag">Decision</span>
+      Build a complete hackathon-grade prototype in Streamlit with precomputed artifacts for stable demo mode.
+    </div>
+
+    <div class="entry">
+      <div class="time">2026-05-23 11:46 IST</div>
+      <span class="tag">Tradeoff</span>
+      True quantum runtime (PennyLane/QSVM) was replaced with a quantum-inspired precomputed kernel fallback so the app remains fast and deterministic during demo.
+    </div>
+
+    <div class="entry">
+      <div class="time">2026-05-23 11:47 IST</div>
+      <span class="tag">Decision</span>
+      Keep honest positioning in UI and metadata: hybrid augmentation for ambiguous zones, not universal quantum superiority.
+    </div>
+
+    <div class="entry">
+      <div class="time">2026-05-23 11:48 IST</div>
+      <span class="tag">Tradeoff</span>
+      LightGBM is primary model, but fallback to HistGradientBoosting is included for environments where LightGBM cannot build/install.
+    </div>
+
+    <div class="entry">
+      <div class="time">2026-05-23 11:54 IST</div>
+      <span class="tag">Outcome</span>
+      Training pipeline completed and generated all required artifacts (SHAP summary, uncertain-zone plot, kernel heatmap, serialized models, metadata).
+    </div>
+
+    <div class="entry">
+      <div class="time">2026-05-23 11:55 IST</div>
+      <span class="tag">Outcome</span>
+      Runtime selected fallback classical model in this environment: HistGradientBoosting. AUC remained strong (0.93), preserving demo narrative reliability.
+    </div>
+  </body>
+</html>

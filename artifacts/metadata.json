@@ -1,0 +1,12 @@
+{
+  "classical_model": "HistGradientBoosting (LightGBM fallback)",
+  "roc_auc": 0.9301573426573426,
+  "n_samples": 3500,
+  "n_uncertain": 42,
+  "shap_mode": "shap",
+  "thresholds": {
+    "approve_lt": 0.35,
+    "block_gt": 0.65
+  },
+  "positioning": "Hybrid augmentation in ambiguous regions, not universal quantum superiority."
+}
